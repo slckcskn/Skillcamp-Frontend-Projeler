@@ -1,0 +1,117 @@
+[
+  {
+    "id": "e2f92b89-af73-4f80-9028-1050e07d1cfe",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "Yeni Web Sitesi Fikirleri",
+    "contentMarkdown": "## 🚀 Beyin Fırtınası\n\n**Hedef:** Temmuz lansmanı\n\n- Modern ve **hızlı** arayüz\n- Mobil öncelikli tasarım\n- Çok dilli destek (TR/EN)\n\n> İyi tasarım görünmezdir.",
+    "color": "yellow",
+    "tags": [
+      "fikir",
+      "web"
+    ],
+    "columnId": "todo",
+    "position": 0,
+    "createdAt": "2026-12-03T13:54:09.672Z",
+    "updatedAt": "2026-12-03T13:54:09.672Z"
+  },
+  {
+    "id": "c8d36ad7-4e65-49a1-98ea-8f13b6a41e03",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "Alışveriş Listesi",
+    "contentMarkdown": "## Haftalık Alışveriş\n\n- [x] Süt ve ekmek\n- [x] Kahve\n- [x] Meyve sebze\n- [x] Temizlik malzemesi",
+    "color": "green",
+    "tags": [
+      "kisisel"
+    ],
+    "columnId": "done",
+    "position": 0,
+    "createdAt": "2026-12-03T13:54:51.074Z",
+    "updatedAt": "2026-12-03T14:24:10.492Z"
+  },
+  {
+    "id": "306977ed-59f5-462d-8621-dfd4a9b0cf14",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "Sprint 12 Planı",
+    "contentMarkdown": "## Sprint 12 · Aralık\n\n**Durum:** Devam ediyor\n\n- [x] Tasarım sistemi güncellemesi\n- [x] Giriş ekranı hatası düzeltmesi\n- [ ] Sürükleyerek taşıma\n- [ ] Bildirimler v2\n\n⚠️ Cuma günü demo!",
+    "color": "blue",
+    "tags": [
+      "is",
+      "sprint"
+    ],
+    "columnId": "inProgress",
+    "position": 0,
+    "createdAt": "2026-12-03T13:56:03.650Z",
+    "updatedAt": "2026-12-03T14:25:37.546Z"
+  },
+  {
+    "id": "16e400d3-7aca-4dee-8112-94db27588ddb",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "React Öğrenme Notları",
+    "contentMarkdown": "## React Hooks\n\n`useMemo` → maliyetli hesapları önbelleğe alır.\n\n> Kural: Önce düz yaz, sonra ölç, en sonda optimize et.\n\n- `useState` — durum\n- `useEffect` — yan etki\n- `useRef` — render dışı değer",
+    "color": "purple",
+    "tags": [
+      "ogrenme"
+    ],
+    "columnId": "inProgress",
+    "position": 1,
+    "createdAt": "2026-12-03T13:56:04.737Z",
+    "updatedAt": "2026-12-03T14:19:39.643Z"
+  },
+  {
+    "id": "9a2482e3-d72e-470c-ba74-8a9df9d434c4",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "Kurulum Tamamlandı",
+    "contentMarkdown": "## ✅ Ortam Kurulumu\n\n- [x] Node.js ve npm\n- [x] Vite projesi\n- [x] Backend API\n- [x] Veritabanı bağlantısı\n\n**Tamamlandı!** 🎉",
+    "color": "peach",
+    "tags": [
+      "kurulum"
+    ],
+    "columnId": "done",
+    "position": 1,
+    "createdAt": "2026-12-03T13:56:05.737Z",
+    "updatedAt": "2026-12-03T13:56:05.737Z"
+  },
+  {
+    "id": "43da3b9c-dbca-4e97-8171-620c8c8b74ea",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "Toplantı Özeti",
+    "contentMarkdown": "## Gündem\n\n1. Haftalık durum\n2. Yeni özellikler\n3. Sorular\n\n**Karar:** Bildirimler bir sonraki sprint'e alındı.",
+    "color": "pink",
+    "tags": [
+      "toplanti"
+    ],
+    "columnId": "done",
+    "position": 2,
+    "createdAt": "2026-12-03T13:56:06.725Z",
+    "updatedAt": "2026-12-03T13:56:06.725Z"
+  },
+  {
+    "id": "59654e1f-10dd-4394-b4c4-10df7508ed57",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "📌 Şifre Güvenliği",
+    "contentMarkdown": "## Şifre Kuralları\n\n- En az **12 karakter**\n- Büyük/küçük harf + rakam\n- [ ] Güçlü şifre üreticisi ekle\n\n> Bu not panoda sabitlendi!",
+    "color": "pink",
+    "tags": [
+      "onemli",
+      "guvenlik"
+    ],
+    "columnId": "pinned",
+    "position": 0,
+    "createdAt": "2026-12-03T13:56:07.721Z",
+    "updatedAt": "2026-12-03T13:56:07.721Z"
+  },
+  {
+    "id": "ea3b7ae8-397d-40a4-85d7-dc26006ebdb6",
+    "userId": "e72b36fb-583a-4561-a535-694704639806",
+    "title": "Klavye Kısayolları",
+    "contentMarkdown": "## Kısayollar\n\n- `⌘ K` — Arama\n- `⌘ ↵` — Kaydet\n- `ESC` — Kapat",
+    "color": "blue",
+    "tags": [
+      "kisayol"
+    ],
+    "columnId": "pinned",
+    "position": 1,
+    "createdAt": "2026-12-03T13:56:08.718Z",
+    "updatedAt": "2026-12-03T13:56:08.718Z"
+  }
+]
