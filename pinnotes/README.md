@@ -90,22 +90,26 @@ Notların sahibi frontend'den gelen `userId` ile değil, doğrulanmış JWT'deki
 Bu sürüm öğrenme ve yerel MVP içindir. JSON dosyası depolama, çok sayıda eşzamanlı kullanıcının olduğu üretim ortamı için veritabanı transaction'larının yerini tutmaz. Canlıya almadan önce veritabanı, HTTPS, üretim cookie ayarları, CSRF/Origin koruması ve istek sınırlama eklenmelidir.
 
 client 
+
 env:
-VITE_USE_MOCK_API=false
-VITE_API_URL=/api
+- VITE_USE_MOCK_API=false
+- VITE_API_URL=/api
+
 env.example:
-VITE_USE_MOCK_API=false
-VITE_API_URL=/api
+- VITE_USE_MOCK_API=false
+- VITE_API_URL=/api
 
 server
+
 env:
-PORT=4000
-NODE_ENV=development
-JWT_SECRET=RlJaYWIqZhh748zT516j6UuPxQ5Jjyqe_fdDGxwRAIf3fNfnZZA5Mjb2VLkY5cnF
+- PORT=4000
+- NODE_ENV=development
+- JWT_SECRET=RlJaYWIqZhh748zT516j6UuPxQ5Jjyqe_fdDGxwRAIf3fNfnZZA5Mjb2VLkY5cnF
+
 env.example:
-PORT=4000
-NODE_ENV=development
-JWT_SECRET=buraya_uzun_rastgele_ve_gizli_bir_anahtar_yaziniz
+- PORT=4000
+- NODE_ENV=development
+- JWT_SECRET=buraya_uzun_rastgele_ve_gizli_bir_anahtar_yaziniz
 
 
 
