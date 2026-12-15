@@ -1,4 +1,4 @@
-# Kripto Nabız - React + Vite + Axios + Tailwind CSS
+# Kripto Nabız - React + Vite + Axios + Tailwind CSS - skillcamp.dev
 
 Kripto Para
 
