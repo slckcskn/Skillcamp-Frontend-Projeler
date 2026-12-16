@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/*
+  Tasarım token'ları: stitch_react_library_book_explorer/k_t_phane_design_system.md
+  Renkler :root içinde açık tema, .dark içinde karanlık tema değerlerini alır.
+  @theme inline sayesinde "bg-surface", "text-on-surface", "border-outline-variant" gibi
+  Tailwind sınıfları bu değişkenlere bağlanır; html'e .dark sınıfı eklenince renkler kendiliğinden döner.
+*/
+:root {
+  --primary: #890324;
+  --on-primary: #ffffff;
+  --primary-container: #ab2439;
+  --on-primary-container: #ffc3c4;
+  --secondary: #7d5716;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffcc81;
+  --on-secondary-container: #7a5414;
+  --tertiary: #30445c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #485c75;
+  --on-tertiary-container: #bfd4f1;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --background: #fff8f7;
+  --on-background: #251818;
+  --surface: #fff8f7;
+  --surface-dim: #edd4d4;
+  --surface-bright: #fff8f7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fff0f0;
+  --surface-container: #ffe9e8;
+  --surface-container-high: #fce2e2;
+  --surface-container-highest: #f6dddd;
+  --on-surface: #251818;
+  --surface-variant: #fedada;
+  --on-surface-variant: #594141;
+  --outline: #8c7071;
+  --outline-variant: #e0bfbf;
+  --inverse-surface: #3c2d2d;
+  --inverse-on-surface: #ffedec;
+  --inverse-primary: #ffb3b5;
+}
+
+.dark {
+  --primary: #ffb3b5;
+  --on-primary: #680018;
+  --primary-container: #ab2439;
+  --on-primary-container: #ffc3c4;
+  --secondary: #f0be74;
+  --on-secondary: #442b00;
+  --secondary-container: #644200;
+  --on-secondary-container: #e1b067;
+  --tertiary: #b3c8e5;
+  --on-tertiary: #1d3249;
+  --tertiary-container: #485c75;
+  --on-tertiary-container: #bfd4f1;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --background: #1c1010;
+  --on-background: #f6dddd;
+  --surface: #1c1010;
+  --surface-dim: #1c1010;
+  --surface-bright: #453536;
+  --surface-container-lowest: #170b0b;
+  --surface-container-low: #251818;
+  --surface-container: #2a1c1c;
+  --surface-container-high: #352627;
+  --surface-container-highest: #403131;
+  --on-surface: #f6dddd;
+  --surface-variant: #594141;
+  --on-surface-variant: #e0bfbf;
+  --outline: #a8898a;
+  --outline-variant: #594141;
+  --inverse-surface: #f6dddd;
+  --inverse-on-surface: #3c2d2d;
+  --inverse-primary: #b1293d;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-inverse-primary: var(--inverse-primary);
+
+  --font-display: "Vidaloka", serif;
+  --font-headline: "Vidaloka", serif;
+  --font-title: "Raleway", sans-serif;
+  --font-body: "Raleway", sans-serif;
+  --font-label: "Raleway", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 400;
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 400;
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 400;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 400;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 600;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0.2px;
+  --text-mono-md--font-weight: 500;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-surface font-body text-on-surface antialiased;
+  }
+}
+
+/* Material Symbols ikon fontu: ikon adı metin olarak yazılır (ör. <span>search</span>) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
