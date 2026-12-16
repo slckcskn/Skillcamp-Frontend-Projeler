@@ -1,4 +1,4 @@
-const GITHUB_URL = 'https://github.com/'
+const GITHUB_URL = 'https://github.com/slckcskn/Skillcamp-Frontend-Projeler/tree/main/books-app'
 
 export default function GitHubButton() {
   return (
