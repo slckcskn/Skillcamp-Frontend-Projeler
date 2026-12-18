@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum-deep: #140F2D;
+  --color-plum-mid: #1F1844;
+  --color-plum-soft: #2B225A;
+  --color-pop-orange: #FF6B35;
+  --color-pop-gold: #FFD166;
+  --color-pop-mint: #06D6A0;
+  --color-pop-pink: #EF476F;
+  --color-pop-cream: #FFFDF7;
+  /* Baloo 2: Fredoka'nın aksine Ş Ğ İ ı ş ğ gliflerini kendi içinde tam kapsar. */
+  --font-display: "Baloo 2", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-plum-deep);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    background-color: var(--color-plum-deep);
+    color: var(--color-pop-cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :where(button, a, [tabindex]):focus-visible {
+    outline: 4px solid var(--color-pop-gold);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-pop-gold);
+    color: var(--color-plum-deep);
+  }
+}
+
+@layer components {
+  .arcade-bg {
+    background:
+      radial-gradient(circle at 15% 25%, rgba(6, 214, 160, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 85% 25%, rgba(239, 71, 111, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(255, 107, 53, 0.16) 0%, transparent 48%),
+      radial-gradient(circle at 50% 50%, #241B4B 0%, #140F2D 80%);
+  }
+
+  .start-bg {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 82% 78%, rgba(6, 214, 160, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, #241B4B 0%, #140F2D 78%);
+  }
+
+  .result-bg {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255, 209, 102, 0.16) 0%, transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(6, 214, 160, 0.15) 0%, transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(239, 71, 111, 0.15) 0%, transparent 45%),
+      #140F2D;
+  }
+
+  .blob-shape-1 {
+    border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+  }
+
+  .blob-shape-2 {
+    border-radius: 44% 56% 62% 38% / 52% 40% 60% 48%;
+  }
+
+  .orb-token {
+    border-radius: 9999px;
+    box-shadow: 0 10px 0 rgba(12, 8, 30, 0.45), 0 18px 32px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  }
+
+  .orb-token:hover {
+    transform: translateY(-7px) scale(1.06);
+    box-shadow: 0 17px 0 rgba(12, 8, 30, 0.45), 0 24px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .orb-token:active {
+    transform: translateY(4px) scale(0.96);
+    box-shadow: 0 4px 0 rgba(12, 8, 30, 0.45);
+  }
+
+  .choice-btn:disabled .orb-token {
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  .choice-btn:disabled .choice-label {
+    opacity: 0.55;
+  }
+
+  .choice-btn:not(:disabled):hover .choice-label {
+    background: var(--color-pop-gold);
+    border-color: transparent;
+    color: var(--color-plum-deep);
+  }
+
+  .pill-cta {
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #FFD166 0%, #FF9F1C 100%);
+    color: #140F2D;
+    box-shadow: 0 9px 0 #C46D00, 0 18px 34px rgba(255, 159, 28, 0.35);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+  }
+
+  .pill-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 0 #C46D00, 0 22px 40px rgba(255, 159, 28, 0.45);
+  }
+
+  .pill-cta:active {
+    transform: translateY(6px);
+    box-shadow: 0 3px 0 #C46D00;
+  }
+
+  .duel-orb-player {
+    border-radius: 56% 44% 52% 48% / 48% 54% 46% 52%;
+    box-shadow: 0 14px 40px rgba(6, 214, 160, 0.22);
+  }
+
+  .duel-orb-cpu {
+    border-radius: 44% 56% 48% 52% / 54% 48% 52% 46%;
+    box-shadow: 0 14px 40px rgba(239, 71, 111, 0.22);
+  }
+
+  .winner-orb-mint {
+    animation: winnerPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    box-shadow: 0 0 56px rgba(6, 214, 160, 0.72), 0 0 110px rgba(6, 214, 160, 0.35);
+  }
+
+  .winner-orb-pink {
+    animation: winnerPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    box-shadow: 0 0 56px rgba(239, 71, 111, 0.72), 0 0 110px rgba(239, 71, 111, 0.35);
+  }
+
+  .loser-orb {
+    opacity: 0.52;
+    animation: loserShrink 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    filter: saturate(0.5);
+  }
+
+  .draw-orb {
+    opacity: 0.55;
+    filter: saturate(0.5);
+  }
+
+  .huzme-rays-mint {
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(6, 214, 160, 0.68) 0deg 10deg,
+      rgba(255, 209, 102, 0.22) 10deg 14deg,
+      transparent 14deg 30deg
+    );
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0.55) 54%, transparent 72%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0.55) 54%, transparent 72%);
+    animation: huzmeSpin 16s linear infinite;
+  }
+
+  .huzme-rays-pink {
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(239, 71, 111, 0.7) 0deg 10deg,
+      rgba(255, 209, 102, 0.22) 10deg 14deg,
+      transparent 14deg 30deg
+    );
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0.55) 54%, transparent 72%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, rgba(0, 0, 0, 0.55) 54%, transparent 72%);
+    animation: huzmeSpin 16s linear infinite;
+  }
+
+  .huzme-glow {
+    animation: huzmePulse 2.4s ease-in-out infinite;
+  }
+
+  .orbit-ring {
+    animation: orbitSpin 32s linear infinite;
+  }
+
+  .spin-slow {
+    animation: orbitSpin 28s linear infinite;
+  }
+
+  .float-1 {
+    animation: floatSlow 4.2s ease-in-out infinite;
+  }
+
+  .float-2 {
+    animation: floatSlow 4.8s ease-in-out 0.6s infinite;
+  }
+
+  .float-3 {
+    animation: floatSlow 4.5s ease-in-out 1.2s infinite;
+  }
+
+  .pop-in {
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .duel-pop {
+    animation: duelBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .history-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 209, 102, 0.45) transparent;
+  }
+
+  .history-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .history-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgba(255, 209, 102, 0.45);
+  }
+}
+
+@keyframes duelBounce {
+  0% {
+    transform: scale(0.84) rotate(-4deg);
+  }
+  60% {
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes winnerPop {
+  0% {
+    transform: scale(0.88);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes loserShrink {
+  0% {
+    transform: scale(1.22);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.52;
+  }
+}
+
+@keyframes huzmeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes huzmePulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
