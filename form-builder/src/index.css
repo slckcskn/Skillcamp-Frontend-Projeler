@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #95002a;
+  --color-primary-container: #be123c;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffd0d2;
+  --color-secondary: #a03d48;
+  --color-tertiary: #00524b;
+  --color-on-tertiary: #ffffff;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-surface: #fff8f7;
+  --color-surface-low: #fff0f0;
+  --color-surface-lowest: #ffffff;
+  --color-surface-high: #ffe1e2;
+  --color-on-surface: #271718;
+  --color-on-surface-variant: #5b4041;
+  --color-outline: #8f6f70;
+  --color-outline-variant: #e3bdbf;
+
+  --font-display: "Red Hat Text", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+dialog::backdrop {
+  background-color: rgb(39 23 24 / 0.45);
+}
+
+.tag-pill:has(input:checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-high);
+}
